@@ -22,7 +22,7 @@ public class MyRunner implements ApplicationRunner {
     String myBootName;
 
     @Value("${myboot.age}")
-    int myBootAge;
+    int mybootAge;
 
     @Autowired
     Environment environment;
@@ -33,7 +33,7 @@ public class MyRunner implements ApplicationRunner {
     @Autowired
     CustomVO customVO;
 
-    //Logger 객체 생성
+    //Logger 객체생성
     Logger logger = LoggerFactory.getLogger(MyRunner.class);
 
     @Override
@@ -42,38 +42,38 @@ public class MyRunner implements ApplicationRunner {
 
         logger.debug("CustomerVO = {}", customVO);
         logger.debug("환경변수 myboot.name = {}", myBootName);
-        logger.debug("환경변수 myboot.age = {}", myBootAge);
+        logger.debug("환경변수 myboot.age = {}", mybootAge);
         logger.debug("환경변수 myboot.fullName = {}", environment.getProperty("myboot.fullName"));
 
         logger.info("MyBootProperties getName() = {}", properties.getFullName());
         logger.info("MyBootProperties getAge() = {}", properties.getAge());
         logger.info("server.port Program argument 확인 {}", args.containsOption("server.port"));
         logger.info("myboot.name Program argument 확인 {}", args.containsOption("myboot.name"));
+
         //환경변수 목록을 확인하기
         Set<String> optionNames = args.getOptionNames();
-        //기존 for loop
-        for (String name : optionNames) {
+        //기존의 for loop
+        for(String name: optionNames){
             System.out.println("name = " + name);
         }
 
-        //1.단계 - Anonymous Inner class( 익명 내부 클래스)
+        //1단계 - Anonymous Inner Class ( 익명 내부 클래스 )
         optionNames.forEach(new Consumer<String>() {
             @Override
             public void accept(String name) {
                 System.out.println("Inner Class인 경우 name = " + name);
             }
         });
-
-
-        //Iterable 의 default void forEach(Consumer<? super T> action)
-        //함수형 인터페이스의 추상 메서드 void accept(T t)
-        //optionNames.forEach(name -> System.out.println(name)); 같은것
-        //Consumer 인터페이스의  accept() 메서드를 람다식으로 표현
+        //java.lang.Iterable 의 default void forEach(Consumer<? super T> action)
+        //함수형 인터페이스 Consumer의 추상 메서드 void accept(T t)
+        //Consumer 인터페이스의 void accept(T t) 메서드를 람다식으로 표현
         //2.단계 - 람다표현식
         optionNames.forEach(optionName -> System.out.println(optionName));
 
-        //3.단계 Method Reference
-        //Consumer 인터페이스의  accept() Method Reference 로 표현
+        //3단계 - Method Reference
+        // Consumer 인터페이스의 accept() 메서드를 Method Reference 로 표현하기
         optionNames.forEach(System.out::println);
+
+
     }
 }
