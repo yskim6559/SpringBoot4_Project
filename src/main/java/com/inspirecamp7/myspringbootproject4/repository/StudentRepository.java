@@ -1,0 +1,16 @@
+package com.inspirecamp7.myspringbootproject4.repository;
+
+import com.inspirecamp7.myspringbootproject4.entity.Student;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+//StudentRepository 인터페이스
+public interface StudentRepository extends JpaRepository<Student, Long> {
+    Optional<Student> findByStudentNumber(String studentNumber);
+
+    boolean existsByStudentNumber(String studentNumber);
+
+    List<Student> findByName(String studentName);
+}
